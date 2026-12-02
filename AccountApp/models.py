@@ -1,4 +1,4 @@
-from datetime import timezone
+from django.utils import timezone
 
 from django.db import models
 from django.contrib.auth.models import AbstractUser
@@ -9,7 +9,7 @@ from django.core.validators import RegexValidator
 
 def validate_license_number(value):
     if (len(value) != 6):
-        raise ValidationError("license number must be 6 characters long")
+        raise ValidationError("License number must be 6 characters long")
 
 def validate_date(value):
     if (value >= timezone.localdate()):
@@ -26,12 +26,19 @@ class Doctor(User):
 
     def __str__(self):
         return f"{self.last_name} {self.first_name} - {self.email}"
+    
+    class Meta:
+        verbose_name = 'Doctor'
+        verbose_name_plural = 'Doctors'
 
 class Speciality(models.Model):
     name = models.CharField(max_length=30)
 
     def __str__(self):
         return self.name
+    class Meta:
+        verbose_name = 'Speciality'
+        verbose_name_plural = 'Specialities'
 
 class Patient(User):
     national_id = models.CharField(max_length=8, unique=True, validators=[RegexValidator(regex=r'^\d{8}$', message="The national ID must be 8 digits long")], primary_key=True)
@@ -40,3 +47,7 @@ class Patient(User):
 
     def __str__(self):
         return f"{self.last_name} {self.first_name} - {self.email}"
+    
+    class Meta:
+        verbose_name = 'Patient'
+        verbose_name_plural = 'Patients'
